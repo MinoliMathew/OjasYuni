@@ -30,6 +30,7 @@
     box-sizing: border-box;
 }
 
+
 body {
     background-color: var(--background);
     color: var(--text);
@@ -39,6 +40,10 @@ body {
 .navbar {
     width: 100%;
     padding: 28px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
@@ -309,7 +314,81 @@ body {
     padding: 28px 5vw;
 
     display: flex;
+    justify-content: space-between;
     align-items: center;
+}
+
+.lang-switch {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px;
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    background: var(--surface);
+
+    font-family: var(--body-font);
+
+    cursor: pointer;
+}
+
+/* the sliding pill */
+.lang-switch::before {
+    content: "";
+
+    position: absolute;
+    top: 4px;
+    left: 4px;
+
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+
+    border-radius: 50px;
+
+    background: var(--primary);
+
+    transition: transform 0.3s ease;
+}
+
+.lang-switch[data-lang="en"]::before {
+    transform: translateX(100%);
+}
+
+.lang-option {
+    position: relative;
+    z-index: 1;
+
+    width: 40px;
+    padding: 6px 0;
+
+    text-align: center;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+
+    color: var(--muted);
+
+    transition: color 0.3s ease;
+}
+
+/* active label turns white over the pill */
+.lang-switch[data-lang="es"] .lang-option[data-lang="es"],
+.lang-switch[data-lang="en"] .lang-option[data-lang="en"] {
+    color: var(--button-text);
+}
+
+.lang-switch:hover {
+    border-color: var(--sage);
+}
+
+.lang-switch:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 3px;
 }
 
 .logo img {

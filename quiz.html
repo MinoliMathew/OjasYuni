@@ -19,6 +19,11 @@
         <a href="index.html" class="logo">
             <img src="images/logoDosha.svg" alt="Logo">
         </a>
+        <button id="langToggle" class="lang-switch" type="button"
+                role="switch" aria-checked="false" aria-label="English" data-lang="es">
+            <span class="lang-option" data-lang="es">ES</span>
+            <span class="lang-option" data-lang="en">EN</span>
+        </button>
     </header>
 
 
@@ -43,7 +48,7 @@
         <section class="quiz-content" id="quizContent">
 
             <div class="question-intro">
-                <p class="eyebrow">Descubre tu matriz biologica</p>
+                <p class="eyebrow" data-i18n="quiz.eyebrow">Descubre tu matriz biologica</p>
 
                 <h1 id="question">
                     Como describirias tu estructura corporal?
@@ -62,11 +67,12 @@
                     class="back-button"
                     id="backButton"
                     type="button"
+                    data-i18n="quiz.back"
                 >
                     ← Regresar
                 </button>
 
-                <span class="select-hint">
+                <span class="select-hint" data-i18n="quiz.hint">
                     Escoje una respuesta para continuar
                 </span>
 
@@ -78,7 +84,7 @@
         <!-- Result -->
         <section class="result-content hidden" id="resultContent">
 
-            <p class="eyebrow">Tu matriz biologica</p>
+            <p class="eyebrow" data-i18n="result.eyebrow">Tu matriz biologica</p>
 
             <div class="result-symbols">
 
@@ -103,7 +109,7 @@
 
             <p class="result-description" id="resultDescription"></p>
 
-            <button class="restart-button" id="restartButton">
+            <button class="restart-button" id="restartButton" data-i18n="result.restart">
                 Volver a empezar
             </button>
 
@@ -111,7 +117,7 @@
 
     </main>
 
-
+    <script src="i18n.js"></script>
     <script src="quiz.js"></script>
 
 </body>
